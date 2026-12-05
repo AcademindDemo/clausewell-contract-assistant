@@ -3,7 +3,10 @@ import sys
 from claude import MODEL, client
 from contracts import TITLES, load
 
-SYSTEM = "You are Clausewell's contract assistant. You answer customers' questions about their contracts."
+SYSTEM = """You are Clausewell's contract assistant. You answer customers' questions about their contracts.
+Answer only from the contract. Don't use general knowledge about contracts.
+If the contract doesn't cover the question, say so.
+Saying the contract doesn't cover a question is a correct answer."""
 
 
 def ask(name, question):
