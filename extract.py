@@ -1,7 +1,11 @@
 import json
 
+from checks import validate
 from claude import MODEL, client
 from contracts import TITLES, load
+from store import review, save
+
+MAX_RETRIES = 1
 
 PROMPT = "Extract the contract's fields."
 
@@ -38,17 +42,35 @@ FORMAT = {
 
 
 def extract(contract):
-    response = client.messages.create(
-        model=MODEL,
-        max_tokens=2048,
-        messages=[{"role": "user", "content": f"<contract>\n{contract}\n</contract>\n\n{PROMPT}"}],
-        output_config={"format": FORMAT},
-    )
-    text = next(block.text for block in response.content if block.type == "text")
-    return json.loads(text)
+    messages = [{"role": "user", "content": f"<contract>\n{contract}\n</contract>\n\n{PROMPT}"}]
+    for attempt in range(MAX_RETRIES + 1):
+        response = client.messages.create(
+            model=MODEL,
+            max_tokens=2048,
+            messages=messages,
+            output_config={"format": FORMAT},
+        )
+        if response.stop_reason != "end_turn":
+            return None, [f"stop_reason {response.stop_reason}"]
+        text = next(block.text for block in response.content if block.type == "text")
+        record = json.loads(text)
+        problems = validate(record)
+        if not problems or attempt == MAX_RETRIES:
+            return record, problems
+        print(f"  Retry: {' '.join(problems)}")
+        messages += [
+            {"role": "assistant", "content": text},
+            {"role": "user", "content": " ".join(problems)},
+        ]
 
 
 if __name__ == "__main__":
     for name in TITLES:
         print(f"\n{TITLES[name]}")
-        print(json.dumps(extract(load(name)), indent=2))
+        record, problems = extract(load(name))
+        if problems:
+            review(name, record, problems)
+            print(f"  Review queue: {' '.join(problems)}")
+        else:
+            save(name, record)
+            print(f"  Saved: {json.dumps(record)}")
