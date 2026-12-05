@@ -1,0 +1,54 @@
+SERVICES AGREEMENT
+
+1 Parties
+1.1 This Agreement is between Pellbrook Studio, 14 Harrow Lane, Leeds LS6 2QT ("the Customer") and Ardent Freight Ltd, Unit 9 Canal Wharf, Leeds LS11 5PZ ("the Provider").
+
+2 Services
+2.1 The Provider stores the Customer's print stock in its Leeds warehouse and delivers orders to the Customer's clients in the United Kingdom.
+2.2 Orders received by 2 pm on a working day leave the warehouse the same day.
+
+3 Term
+3.1 This Agreement starts on 1 March 2026.
+3.2 The fees for the first twelve months total 14,400.
+
+4 Service Levels
+4.1 The Provider delivers at least 98% of orders on time in each calendar month.
+4.2 The Provider sends the Customer a delivery report by the fifth working day of each month.
+
+5 The Customer's Obligations
+5.1 The Customer sends the Provider each month's stock forecast by the 20th of the month before.
+
+6 Insurance
+6.1 The Provider insures the stored stock at its replacement value.
+
+7 Liability
+7.1 Each party's total liability under this Agreement is limited to the fees paid in the previous twelve months.
+
+8 Data Protection
+8.1 The Provider processes the Customer's client addresses only to deliver orders.
+
+9 Renewal and Termination
+9.1 This Agreement renews automatically on 1 March 2027 for a further twelve months.
+9.2 Either party may terminate this Agreement by written notice given at least 60 days before the renewal date.
+
+10 Notices
+10.1 Notices under this Agreement are sent by email to the addresses each party names in writing.
+
+11 Fees
+11.1 The Customer pays a monthly fee of 1,200.
+11.2 Invoices are due within 30 days.
+
+12 Force Majeure
+12.1 Neither party is liable for a delay caused by events outside its reasonable control.
+
+13 Audit
+13.1 The Customer may inspect the warehouse once a year after giving 10 working days' notice.
+
+14 Termination for Breach
+14.1 Either party may terminate this Agreement if the other party materially breaches it and does not cure the breach within 30 days after written notice.
+
+15 Confidentiality
+15.1 Each party keeps the other party's business information confidential during this Agreement and for two years after it ends.
+
+16 Governing Law
+16.1 This Agreement is governed by the laws of England and Wales.
